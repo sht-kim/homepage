@@ -1,34 +1,46 @@
 import { cn } from "@/lib/cn";
+import { Container } from "./Container";
 
-type Tone = "default" | "surface" | "dark";
+type Tone = "paper" | "field" | "navy";
 
 const tones: Record<Tone, string> = {
-  default: "bg-background",
-  surface: "bg-surface",
-  dark: "bg-[#0b1226] text-white",
+  paper: "bg-paper",
+  field: "bg-field",
+  navy: "bg-navy text-white",
 };
 
 export function Section({
   id,
-  tone = "default",
+  tone = "paper",
   className,
   children,
 }: {
   id?: string;
   tone?: Tone;
+  /** 안쪽 컨테이너에 적용된다 */
   className?: string;
   children: React.ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={cn(
-        "relative py-20 md:py-28 lg:py-32",
-        tones[tone],
-        className
-      )}
+      className={cn("py-[clamp(4rem,9vw,7rem)]", tones[tone])}
     >
-      {children}
+      <Container className={className}>{children}</Container>
     </section>
+  );
+}
+
+export function Lede({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={cn("mt-3.5 max-w-[62ch] text-lg", className ?? "text-soft")}>
+      {children}
+    </p>
   );
 }

@@ -1,135 +1,139 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Pretendard Variable";
-  font-weight: 45 920;
-  font-style: normal;
-  font-display: swap;
-  src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2")
-    format("woff2-variations");
-}
-
-:root {
-  /* Brand */
-  --color-primary: #1e2a52;
-  --color-primary-light: #4a6ea3;
-  --color-accent: #06b6d4;
-  --color-accent-soft: #e0f2fe;
-  --color-accent-deep: #0e7490;
-
-  /* Surfaces */
-  --color-background: #ffffff;
-  --color-surface: #f8fafc;
-  --color-foreground: #0f172a;
-}
-
 @theme inline {
-  --color-primary: var(--color-primary);
-  --color-primary-light: var(--color-primary-light);
-  --color-accent: var(--color-accent);
-  --color-accent-soft: var(--color-accent-soft);
-  --color-accent-deep: var(--color-accent-deep);
+  --color-field: #f1f1f0;
+  --color-paper: #ffffff;
+  --color-ink: #141b33;
+  --color-soft: #4d5670;
+  --color-navy: #1b2756;
+  --color-navy-light: #2a3a7a;
+  --color-mist: #c3cbe3;
+  --color-link: #2f5ba8;
+  --color-signal: #0090b0;
+  --color-line: #d9dbe0;
+  --color-photo: #f2f1f1;
 
-  --color-background: var(--color-background);
-  --color-surface: var(--color-surface);
-  --color-foreground: var(--color-foreground);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: var(--font-space-grotesk), "Pretendard Variable", sans-serif;
 
-  --font-sans: "Pretendard Variable", -apple-system, BlinkMacSystemFont,
-    "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
-    Consolas, monospace;
-
-  /* Typography scale — B2B SaaS standard (daouoffice-aligned), 16px body */
-  --text-xs: 0.75rem;       /* 12px — micro caption, mono label */
-  --text-xs--line-height: 1.5;
-  --text-sm: 0.875rem;      /* 14px — caption, meta */
-  --text-sm--line-height: 1.55;
-  --text-base: 1rem;        /* 16px — body default */
-  --text-base--line-height: 1.6;
-  --text-lg: 1.0625rem;     /* 17px — emphasized body */
-  --text-lg--line-height: 1.6;
-  --text-xl: 1.25rem;       /* 20px — card title */
-  --text-xl--line-height: 1.5;
-  --text-2xl: 1.5rem;       /* 24px — H3 */
-  --text-2xl--line-height: 1.4;
-  --text-3xl: 1.875rem;     /* 30px — H2 small */
-  --text-3xl--line-height: 1.3;
-  --text-4xl: 2.25rem;      /* 36px — H2 medium */
-  --text-4xl--line-height: 1.2;
-  --text-5xl: 2.75rem;      /* 44px — H2 large / H1 mobile */
-  --text-5xl--line-height: 1.15;
-  --text-6xl: 3.25rem;      /* 52px — H1 */
-  --text-6xl--line-height: 1.1;
-  --text-7xl: 4rem;         /* 64px — H1 max */
-  --text-7xl--line-height: 1.05;
-
-  --container-default: 1200px;
-
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --text-display: clamp(2.125rem, 4.4vw, 3.25rem);
+  --text-title: clamp(1.75rem, 4vw, 2.625rem);
+  --text-subtitle: clamp(1.5rem, 3vw, 1.875rem);
 }
 
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  html {
+    scroll-padding-top: 84px;
+    scroll-behavior: smooth;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
-  font-size: 1rem; /* 16px default for unclassed text */
-  line-height: 1.6;
-  letter-spacing: -0.005em;
-}
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 
-::selection {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-deep);
-}
-
-/* Reveal-on-scroll utility */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 600ms var(--ease-out-quart),
-    transform 600ms var(--ease-out-quart);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Subtle grid background utility */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Animated dashed flow line for diagram */
-@keyframes flow-dash {
-  to {
-    stroke-dashoffset: -16;
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
   }
 }
-.flow-line {
-  stroke-dasharray: 4 4;
-  animation: flow-dash 1.6s linear infinite;
-}
 
-@keyframes pulse-soft {
-  0%, 100% {
+/* 첫 화면: 센서 신호가 게이트웨이로 들어가는 그림 */
+.signal-stage text {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--color-ink);
+}
+.signal-stage .caption {
+  font-size: 14px;
+  font-weight: 500;
+  fill: var(--color-soft);
+}
+.signal-stage .screen-label {
+  font-size: 16px;
+  fill: #ffffff;
+}
+.signal {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: signal-draw 1.6s ease-out forwards;
+}
+.signal-2 {
+  animation-delay: 0.25s;
+}
+.signal-3 {
+  animation-delay: 0.5s;
+}
+.signal-out {
+  fill: none;
+  stroke: var(--color-navy);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 6;
+  opacity: 0;
+  animation: signal-show 0.5s 1.6s forwards;
+}
+@keyframes signal-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes signal-show {
+  to {
     opacity: 1;
   }
-  50% {
-    opacity: 0.45;
+}
+@media (max-width: 560px) {
+  .signal-stage .name {
+    font-size: 23px;
+    transform: translateX(-18px);
+  }
+  .signal-stage .sub {
+    display: none;
+  }
+  .signal-stage .caption {
+    font-size: 21px;
+  }
+  .signal-stage .screen-label {
+    font-size: 21px;
   }
 }
-.pulse-soft {
-  animation: pulse-soft 2.2s ease-in-out infinite;
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .signal {
+    stroke-dashoffset: 0;
+  }
+  .signal-out {
+    opacity: 1;
+  }
 }

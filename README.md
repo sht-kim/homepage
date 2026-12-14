@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 신호테크놀로지 홈페이지
 
-## Getting Started
-
-First, run the development server:
+Next.js 16(App Router) + Tailwind CSS 4로 만든 회사 홈페이지입니다.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 내용을 고칠 때
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 바꿀 내용 | 파일 |
+|---|---|
+| 전화번호, 이메일, 주소, 메뉴 | `lib/site.ts` |
+| EG-Icon 모델·사양표, 센서 | `lib/products.ts` |
+| 맞춤 개발 범위, 진행 절차 | `lib/custom.ts` |
+| 홈 화면 문구 | `components/` 아래 각 섹션 파일 |
+| 교육 페이지 | `app/education/page.tsx` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 상담 신청 메일 설정
 
-## Learn More
+상담 폼은 [Resend](https://resend.com)로 메일을 보냅니다. 아래 값이 없으면 폼은 접수에 실패했다고 알리고, 방문자에게 직접 메일을 쓰도록 안내합니다.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| 환경 변수 | 필수 | 설명 |
+|---|---|---|
+| `RESEND_API_KEY` | 예 | Resend API 키 |
+| `INQUIRY_FROM` | 예 | 보내는 주소. Resend에서 인증한 도메인이어야 합니다. 예: `신호테크놀로지 <web@shinho-tech.co.kr>` |
+| `INQUIRY_TO` | 아니요 | 받는 주소. 기본값은 `lib/site.ts`의 이메일 |

@@ -1,137 +1,101 @@
-import { Container } from "./Container";
+import Image from "next/image";
 import { ButtonLink } from "./Button";
-import { FlowDiagram } from "./FlowDiagram";
+import { Container } from "./Container";
+import { Lede } from "./Section";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Subtle ambient backdrop — daouoffice-style restraint */}
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#f4f8fc] via-[#fafcfe] to-white" />
-        <div className="absolute -top-32 -right-24 h-[420px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(6,182,212,0.10),transparent_70%)] blur-2xl" />
-      </div>
-
-      <Container className="pt-16 pb-16 sm:pt-20 sm:pb-20 md:pt-24 md:pb-24 lg:pt-28 lg:pb-28 relative">
-        <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-          <h1 className="text-[32px] leading-[1.2] tracking-[-0.022em] font-bold text-foreground sm:text-[40px] sm:leading-[1.18] md:text-[48px] md:leading-[1.15] lg:text-[56px] lg:leading-[1.12]">
-            공장 엣지 AX 도입을 위한
-            <br />
-            <span className="text-primary">최고의 가성비 솔루션,</span>
-            <br />
-            <span className="text-accent-deep">WDAQ-X</span>
-          </h1>
-
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed">
-            WDAQ-X는{" "}
-            <span className="text-foreground font-semibold">센서부터 대시보드까지</span>
-            , 함께 제공하는 솔루션입니다.
-            <br className="hidden md:block" />
-            <span className="text-slate-500">
-              별도 서버 구축이나 SI 없이, 공장에 바로 도입하세요.
+    <section className="bg-field pt-[clamp(2.5rem,6vw,4.5rem)] pb-[clamp(3rem,7vw,5.5rem)]">
+      <Container className="grid items-center gap-[clamp(1.5rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div>
+          <h1 className="text-display leading-[1.16]!">
+            <span className="block">
+              센서부터 <span className="whitespace-nowrap">엣지 AI,</span>{" "}
+              대시보드까지.
             </span>
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-            <ButtonLink href="#products" variant="primary" size="lg">
+            <span className="block">
+              하나의 플랫폼, <span className="font-en">WDAQ</span>
+            </span>
+          </h1>
+          <Lede>
+            진동·열화상·UV 센서와 EG-Icon 엣지 게이트웨이, 웹 대시보드를 하나로
+            묶은 <span className="whitespace-nowrap">WDAQ-X</span> 플랫폼입니다. 현장에 맞지 않는 부분은 직접 개발하고, 운영
+            인력은 WDAQ3 교육 과정으로 함께 키웁니다.
+          </Lede>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <ButtonLink href="#contact">도입 상담 신청</ButtonLink>
+            <ButtonLink href="/products" variant="outline">
               제품 보기
             </ButtonLink>
-            <ButtonLink href="#contact" variant="secondary" size="lg">
-              도입 문의
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M3.33334 8H12.6667M12.6667 8L8.00001 3.33334M12.6667 8L8.00001 12.6667"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </ButtonLink>
           </div>
-
-          {/* Trust strip */}
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2">
-            {[
-              { label: "SAMSUNG DISPLAY 양산 검증", emphasis: true },
-              { label: "150+ UNITS DEPLOYED" },
-              { label: "AX 데이터 수집" },
-            ].map((item) => (
-              <span
-                key={item.label}
-                className={
-                  item.emphasis
-                    ? "inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs sm:text-sm font-semibold tracking-[0.02em] text-white font-mono uppercase"
-                    : "inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold tracking-[0.02em] text-slate-600 font-mono uppercase"
-                }
-              >
-                {item.emphasis && (
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="shrink-0"
-                  >
-                    <path
-                      d="M13.5 4.5L6 12L2.5 8.5"
-                      stroke="#06b6d4"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                )}
-                {item.label}
-              </span>
-            ))}
-          </div>
+          <p className="mt-8 flex items-center gap-3 border-t border-line pt-5 text-[15px] text-soft">
+            <b className="font-en text-3xl leading-none text-ink">300+</b>
+            센서와 WDAQ를 삼성디스플레이 라인에 300대 이상 납품했습니다
+          </p>
         </div>
-
-        {/* Diagram card — softer surface, smaller radius, lighter shadow */}
-        <div className="mt-12 sm:mt-16 md:mt-20">
-          <div className="relative rounded-xl border border-slate-200 bg-white p-5 sm:p-8 md:p-10 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_16px_32px_-16px_rgba(30,42,82,0.10)]">
-            <div className="flex items-center justify-between mb-6 sm:mb-8 flex-wrap gap-3">
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-accent pulse-soft" />
-                <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.08em] text-primary font-semibold">
-                  Integrated Data Flow
-                </span>
-              </div>
-              <span className="text-xs sm:text-sm font-mono text-slate-500">
-                WDAQ-X.architecture
-              </span>
-            </div>
-
-            <FlowDiagram />
-
-            <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-slate-200">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 max-w-[900px] mx-auto">
-                {[
-                  { k: "수집", v: "오감 센서 7종+" },
-                  { k: "추론", v: "NPU 엣지 AI" },
-                  { k: "전송", v: "5% 핵심 증류" },
-                  { k: "확인", v: "웹 대시보드" },
-                ].map((item) => (
-                  <div key={item.k} className="text-center">
-                    <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.08em] text-accent-deep font-semibold mb-1.5 sm:mb-2">
-                      {item.k}
-                    </p>
-                    <p className="text-base sm:text-lg font-bold text-foreground leading-tight tracking-[-0.01em]">
-                      {item.v}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        <SignalStage />
       </Container>
     </section>
+  );
+}
+
+const signalStarts = [
+  { name: "진동", sub: "설비 상태", y: 118 },
+  { name: "열화상", sub: "온도 분포", y: 222 },
+  { name: "UV 조도", sub: "경화 품질", y: 326 },
+];
+
+function SignalStage() {
+  return (
+    <div className="signal-stage relative rounded-[20px] bg-photo">
+      {/* 사진은 아래 SVG의 640×440 좌표계에서 (250, 96) 위치, 380×245 크기에 놓인다 */}
+      <Image
+        src="/products/eg-icon-v3-0.png"
+        alt=""
+        width={1558}
+        height={1006}
+        preload
+        sizes="(min-width: 1024px) 380px, 60vw"
+        className="absolute left-[39.06%] top-[21.8%] h-auto w-[59.4%]"
+      />
+      <svg
+        viewBox="0 0 640 440"
+        role="img"
+        aria-label="진동, 열화상, UV 센서 신호가 EG-Icon 엣지 게이트웨이로 들어가 웹 대시보드로 나가는 흐름"
+        className="relative block h-auto w-full"
+      >
+        {signalStarts.map((s) => (
+          <g key={s.name}>
+            <text className="name" x="24" y={s.y - 4}>
+              {s.name}
+            </text>
+            <text className="caption sub" x="24" y={s.y + 16}>
+              {s.sub}
+            </text>
+            <circle cx="96" cy={s.y} r="4" fill="var(--color-signal)" />
+          </g>
+        ))}
+        <path
+          className="signal"
+          d="M96 118 L103.4 119.1 L110.8 119.1 L118.2 118.6 L125.6 120.5 L133 124.5 L140.4 127 L147.8 122 L155.2 126.1 L162.6 131.4 L170 136.5 L177.4 132.5 L184.8 131 L192.2 142.1 L199.6 145.9 L207 147 L214.4 141.8 L221.8 151.1 L229.2 159.8 L236.6 159 L244 158.1 L251.4 159.8 L258.8 170.7 L266.2 170.5 L273.6 169.3 L281 170.2 L288.4 174.5 L295.8 177 L303.2 175 L310.6 175.6 L318 176"
+        />
+        <path
+          className="signal signal-2"
+          d="M96 222 L107.1 222.4 L118.2 223.2 L129.3 224.1 L140.4 224.3 L151.5 223.4 L162.6 221 L173.7 217.4 L184.8 213.4 L195.9 209.7 L207 207.2 L218.1 206.1 L229.2 206.5 L240.3 207.9 L251.4 209.6 L262.5 210.7 L273.6 210.9 L284.7 210.1 L295.8 208.5 L306.9 207 L318 206"
+        />
+        <path
+          className="signal signal-3"
+          d="M96 326 H123.8 V322.2 H151.5 V306.2 H179.2 V293.2 H207 V284 H234.8 V267.3 H262.5 V250.8 H290.2 V242.5 H318 V238"
+        />
+        <path className="signal-out" d="M440 330 V389 H484" />
+        <rect x="488" y="368" width="136" height="42" rx="8" fill="var(--color-navy)" />
+        <text className="screen-label" x="556" y="395" textAnchor="middle">
+          웹 대시보드
+        </text>
+        <text className="caption" x="440" y="80" textAnchor="middle">
+          EG-Icon v3.0 엣지 게이트웨이
+        </text>
+      </svg>
+    </div>
   );
 }

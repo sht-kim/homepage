@@ -1,63 +1,34 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost";
-type Size = "md" | "lg";
+type Variant = "primary" | "outline" | "light";
 
-interface BaseProps {
-  variant?: Variant;
-  size?: Size;
-  className?: string;
-  children: React.ReactNode;
-}
-
-interface LinkProps extends BaseProps {
-  href: string;
-  external?: boolean;
-}
-
-const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+const base =
+  "inline-flex min-h-12 items-center justify-center rounded-full border-2 px-[22px] font-bold text-base transition-colors";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-primary text-white hover:bg-[color:var(--color-primary-light)] active:scale-[0.98]",
-  secondary:
-    "bg-white text-foreground border border-slate-200 hover:border-accent hover:text-accent-deep active:scale-[0.98]",
-  ghost:
-    "text-foreground hover:text-accent-deep underline-offset-4 hover:underline",
+  primary: "border-navy bg-navy text-white hover:border-navy-light hover:bg-navy-light",
+  outline: "border-ink text-ink hover:bg-ink hover:text-white",
+  light: "border-white bg-white text-navy hover:border-mist hover:bg-mist",
 };
 
-const sizes: Record<Size, string> = {
-  md: "h-10 px-5 text-sm",
-  lg: "h-11 px-6 text-sm",
-};
+export function buttonClass(variant: Variant = "primary", className?: string) {
+  return cn(base, variants[variant], className);
+}
 
 export function ButtonLink({
   href,
-  variant = "primary",
-  size = "md",
-  external = false,
+  variant,
   className,
   children,
-}: LinkProps) {
-  const classes = cn(baseStyles, variants[variant], sizes[size], className);
-
-  if (external) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={classes}
-      >
-        {children}
-      </a>
-    );
-  }
-
+}: {
+  href: string;
+  variant?: Variant;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} className={buttonClass(variant, className)}>
       {children}
     </Link>
   );
